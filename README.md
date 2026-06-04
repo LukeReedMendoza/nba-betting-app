@@ -56,3 +56,34 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+# Pro Quant NBA Betting Application
+
+This is a full-stack Web and Mobile Application built on Laravel to track sports betting spreads...
+
+(Your existing setup instructions go here)
+
+---
+
+## 🏥 Live Injury Engine & Offseason Maintenance
+
+The Pro Quant Engine utilizes a hybrid architecture for tracking player availability and calculating Expected Value (+EV). It pairs a static local database of elite "needle-moving" players with a dynamic, real-time injury API.
+
+### 📡 The API Pipeline
+The system pulls real-time casualty reports from the official ESPN v3 API (`https://site.web.api.espn.com/...`). 
+- **Timeless Architecture:** The endpoint automatically shifts between regular season, playoffs, and offseason status.
+- **Keyless Integration:** Runs natively without requiring premium API subscriptions or authentication.
+- **Failsafe Design:** Engineered to catch API timeouts and return empty arrays (`[]`) to prevent the engine from applying outdated or hallucinatory math penalties to the betting lines.
+
+### 🛠️ Pre-Season Maintenance Checklist
+While the live API updates automatically, the local impact registry (`PlayerSeeder.php`) requires a manual sync before opening night of a new NBA season to ensure accurate spread calculation:
+
+1. **Roster Realignment (Trades):** 
+   Elite players in the database are hardcoded to specific franchises via `team_id` (e.g., LeBron James maps to Lakers). If a Tier 1 or Tier 2 player changes teams during free agency, their `team_id` must be updated in `PlayerSeeder.php` before running `php artisan db:seed`.
+2. **Impact Recalibration (EPM Shifts):** 
+   Player values evolve. Tier weights (`epm`) must be audited to reflect the current season's advanced analytics. Breakout players should be upgraded, and declining veterans downgraded.
+3. **Rookie Injection:** 
+   Generational rookies who immediately alter team efficiency metrics must be appended to the seeder if they establish a Tier 2 or Tier 3 impact level.
+
+### 🚀 Future Roadmap: Dynamic Roster Mapping
+Currently, the system relies on local foreign keys (`team_id`) to apply penalties. A planned WMA architectural upgrade involves modifying the `getInjuryPenalty` logic to match the `team_name` string directly from the ESPN JSON payload. This will fully automate trade handling, eliminating the need to modify the local seeder when players switch franchises.

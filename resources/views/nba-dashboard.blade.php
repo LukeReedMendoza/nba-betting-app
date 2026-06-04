@@ -5,15 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PRO QUANT | Live Engine</title>
     
-    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
-    <!-- Fonts: Oswald (Sports Headers) & Inter (Clean Data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
     
-    <!-- MathJax for Formulas (CLEANED - NO POLYFILL) -->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     
     <style>
@@ -177,7 +174,6 @@
 
 <div class="container-fluid px-lg-5 py-3">
 
-    <!-- LIVE ODDS SCANNER -->
     <div class="d-flex align-items-center mb-4">
         <div class="h3 mb-0 brand-text text-white">LIVE SCANNERS</div>
         <div class="ms-3 flex-grow-1" style="height: 1px; background: var(--border-subtle);"></div>
@@ -225,7 +221,6 @@
         @endif
     </div>
 
-    <!-- GLOBAL CASUALTY WIDGET -->
     <div class="d-flex align-items-center mb-4 mt-2 pt-2">
         <div class="h3 mb-0 brand-text text-white">📡 GLOBAL CASUALTY REPORT</div>
         <div class="ms-3 flex-grow-1" style="height: 1px; background: var(--border-subtle);"></div>
@@ -246,10 +241,21 @@
                             
                             <div class="col-md-4 col-lg-3">
                                 <div class="p-3 rounded border d-flex justify-content-between align-items-center" 
-                                     style="{{ $isStar ? 'background: rgba(255, 51, 102, 0.08); border-color: rgba(255, 51, 102, 0.5) !important;' : 'background: rgba(255, 255, 255, 0.02); border-color: var(--border-subtle) !important;' }}">
+                                     @if($isStar)
+                                         style="background: rgba(255, 51, 102, 0.08); border-color: rgba(255, 51, 102, 0.5) !important;"
+                                     @else
+                                         style="background: rgba(255, 255, 255, 0.02); border-color: var(--border-subtle) !important;"
+                                     @endif
+                                >
                                     
                                     <div>
-                                        <strong class="d-block" style="{{ $isStar ? 'color: var(--text-main);' : 'color: var(--text-muted);' }} font-size: 0.95rem;">
+                                        <strong class="d-block" 
+                                            @if($isStar)
+                                                style="color: var(--text-main); font-size: 0.95rem;"
+                                            @else
+                                                style="color: var(--text-muted); font-size: 0.95rem;"
+                                            @endif
+                                        >
                                             {{ $injury['player_name'] }}
                                         </strong>
                                         <small class="text-uppercase" style="color: #666; font-size: 0.75rem;">{{ $injury['team_name'] }}</small>
@@ -278,7 +284,6 @@
         </div>
     </div>
 
-    <!-- COMMAND CENTER HUD -->
     <div class="d-flex align-items-center mb-4 mt-5 pt-2">
         <div class="h3 mb-0 brand-text text-white">SYSTEM OVERRIDE</div>
         <div class="ms-3 flex-grow-1" style="height: 1px; background: var(--border-subtle);"></div>
@@ -297,7 +302,6 @@
 
     <div class="row g-4 mb-5">
         
-        <!-- THE FORM HUD -->
         <div class="col-lg-8">
             <div class="glass-panel p-4 p-md-5 h-100 position-relative">
                 <div class="position-absolute top-0 end-0 p-3 text-muted" style="font-family: monospace; font-size: 0.7rem;">PORT: 8000 // STATUS: READY</div>
@@ -307,7 +311,6 @@
                     @csrf
                     <div class="row g-5">
                         
-                        <!-- AWAY DATA -->
                         <div class="col-md-6 position-relative">
                             <div class="d-none d-md-block position-absolute end-0 top-0 bottom-0" style="width: 1px; background: var(--border-subtle);"></div>
                             <span class="d-inline-block px-2 py-1 mb-3 fw-bold rounded" style="background: rgba(255,51,102,0.1); color: var(--neon-red); font-size: 0.75rem; letter-spacing: 1px;">AWAY TEAM</span>
@@ -328,7 +331,6 @@
                             </div>
                         </div>
 
-                        <!-- HOME DATA -->
                         <div class="col-md-6">
                             <span class="d-inline-block px-2 py-1 mb-3 fw-bold rounded" style="background: rgba(0,255,136,0.1); color: var(--neon-green); font-size: 0.75rem; letter-spacing: 1px;">HOME TEAM</span>
                             
@@ -356,7 +358,6 @@
             </div>
         </div>
 
-        <!-- ANIMATED PORTRAIT CARD (THE KING) -->
         <div class="col-lg-4">
             <div class="portrait-frame h-100">
                 <div class="scanline"></div>
@@ -374,9 +375,7 @@
         </div>
     </div>
 
-    <!-- DATABANKS -->
     <div class="row mt-5 pt-4">
-        <!-- GLOBAL MEMORY -->
         <div class="col-lg-6 pe-lg-4 mb-5">
             <div class="d-flex align-items-center mb-4">
                 <div class="h4 mb-0 brand-text text-white">MEMORY BANK</div>
@@ -409,7 +408,6 @@
             </div>
         </div>
 
-        <!-- 20-GAME ROLLING ARCHIVE -->
         <div class="col-lg-6 mb-5">
             <div class="d-flex align-items-center mb-4">
                 <div class="h4 mb-0 brand-text text-white">20-GAME ROLLING ARCHIVE</div>
@@ -467,7 +465,6 @@
         </div>
     </div>
 
-    <!-- SYSTEM DICTIONARY & ARCHITECTURE -->
     <div class="d-flex align-items-center mb-4 mt-4">
         <div class="h3 mb-0 brand-text text-white">SYSTEM ARCHITECTURE</div>
         <div class="ms-3 flex-grow-1" style="height: 1px; background: var(--border-subtle);"></div>
